@@ -25,10 +25,12 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       appBar: AppBar(
         title: Text("Forgot Password", style: TextStyle(fontSize: 25)),
         centerTitle: true,
+        backgroundColor: Colors.blue,
       ),
 
 
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           UiHelper.CustomTextField(
             emailcontroller,
@@ -41,9 +43,9 @@ class _ForgotPasswordState extends State<ForgotPassword> {
           SizedBox(height: 15),
 
 
-          UiHelper.CustomButton(() {
+          ElevatedButton(onPressed: (){
             ForgotPassword(emailcontroller.text.toString());
-          }, "Forgot Password"),
+          }, child: Text('Forgot Password',style: TextStyle(fontSize: 20),))
         ],
       ),
     );

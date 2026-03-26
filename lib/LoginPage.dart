@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:rently_app/ForgotPassword.dart';
+import 'package:rently_app/Homepage.dart';
 import 'package:rently_app/SignUp.dart';
 import 'package:rently_app/UiHelper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,7 +25,7 @@ class _LoginPageState extends State<LoginPage> {
             .signInWithEmailAndPassword(email: email, password: password);
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => HomePage()),
+          MaterialPageRoute(builder: (context) => Homepage()),
         );
       } on FirebaseAuthException catch (ex) {
         UiHelper.CustomAlertBox(context, ex.code.toString());
@@ -55,37 +56,11 @@ class _LoginPageState extends State<LoginPage> {
             Icons.password,
             true,
           ),
-
-          SizedBox(height: 20),
-
-          UiHelper.CustomButton(() {
-            login(
-              emailcontroller.text.toString(),
-              passwordcontroller.text.toString(),
-            );
-          }, "Login"),
-
-          SizedBox(height: 30),
+          SizedBox(height: 5),
 
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text("Already Have an Account ?", style: TextStyle(fontSize: 25)),
-
-              SizedBox(width: 10),
-
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Signup()),
-                  );
-                },
-                child: Text("Signup", style: TextStyle(fontSize: 20)),
-              ),
-
-              SizedBox(height: 30),
-
               TextButton(
                 onPressed: () {
                   Navigator.push(
@@ -93,7 +68,43 @@ class _LoginPageState extends State<LoginPage> {
                     MaterialPageRoute(builder: (context) => ForgotPassword()),
                   );
                 },
-                child: Text("Forgot Password"),
+                child: Text("Forgot Password", style: TextStyle(fontSize: 20)),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 20),
+
+          UiHelper.CustomButton(() {
+            login(
+              emailcontroller.text.toString(),
+              passwordcontroller.text.toString(),
+
+            );
+          }, "Login"),
+
+          SizedBox(height: 50),
+
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Already Have an Account ?", style: TextStyle(fontSize: 25)),
+
+              SizedBox(width: 10),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Signup()),
+                      );
+                    },
+                    child: Text("Signup", style: TextStyle(fontSize: 20)),
+                  ),
+                ],
               ),
             ],
           ),

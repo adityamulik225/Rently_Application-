@@ -15,20 +15,31 @@ class _SplashScreenState extends State<Splashscreen> {
   void initState(){
     super.initState();
 
-    Timer(Duration(seconds: 5),(){
+    Timer(Duration(seconds: 2),(){
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
     });
   }
   @override
   Widget build(BuildContext context) {
+    double w = MediaQuery.of(context).size.width;
+    double h = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Center(
-        child: Container(
-          height: 150,
-          width: 150,
-          child: Image.asset('assets/images/logo.png'),
-        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
 
+            double size = constraints.maxWidth > 600 ? 300 : constraints.maxWidth * 0.6;
+
+            return SizedBox(
+              width: size,
+              height: size,
+              child: Image.asset(
+                'assets/images/logo.png',
+                fit: BoxFit.contain,
+              ),
+            );
+          },
+        ),
       ),
     );
   }

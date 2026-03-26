@@ -28,25 +28,3 @@ class MyApp extends StatelessWidget{
   }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("My App"),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            print("Button clicked");
-          },
-          child: const Text("Click Me"),
-        ),
-      ),
-    );
-  }
-}
-
