@@ -3,16 +3,27 @@ import 'package:flutter/material.dart';
 import 'package:rently_app/SplashScreen.dart';
 import 'firebase_options.dart';
 import 'LoginPage.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+
+
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  await Hive.initFlutter();
+
+  // Open your box
+  await Hive.openBox('roomsBox');
+
   runApp(MyApp());
 }
+
 
 class MyApp extends StatelessWidget{
   const MyApp({super.key});

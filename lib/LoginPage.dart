@@ -1,11 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:rently_app/ForgotPassword.dart';
+import 'package:rently_app/HomeScreen.dart';
 import 'package:rently_app/Homepage.dart';
 import 'package:rently_app/SignUp.dart';
 import 'package:rently_app/UiHelper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:rently_app/main.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 
 class LoginPage extends StatefulWidget {
   @override
@@ -16,20 +19,46 @@ class _LoginPageState extends State<LoginPage> {
   TextEditingController emailcontroller = TextEditingController();
   TextEditingController passwordcontroller = TextEditingController();
 
+  get userdata => null;
+
   Future<void> login(String email, String password) async {
-    if (email == "" && password == "") {
-      UiHelper.CustomAlertBox(context, " Enter the required field ");
-    } else {
-      try {
-        UserCredential? usercredential = await FirebaseAuth.instance
-            .signInWithEmailAndPassword(email: email, password: password);
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => Homepage()),
-        );
-      } on FirebaseAuthException catch (ex) {
-        UiHelper.CustomAlertBox(context, ex.code.toString());
+    if (email.isEmpty || password.isEmpty) {
+      UiHelper.CustomAlertBox(context, "Enter required fields");
+      return;
+    }
+
+    try {
+      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user == null) return;
+      DocumentSnapshot snap = await FirebaseFirestore.instance
+          .collection("user data")
+          .doc(user.uid)
+          .get();
+
+      if (!snap.exists) {
+        UiHelper.CustomAlertBox(context, "User data not found");
+        return;
       }
+
+      String role = snap['role'].toString().toLowerCase();
+      bool isSeller = role == "seller";
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => Homescreen(isSellerMode: isSeller),
+        ),
+      );
+
+    } on FirebaseAuthException catch (e) {
+      print("ERROR CODE: ${e.code}");
+      print("ERROR MESSAGE: ${e.message}");
+      UiHelper.CustomAlertBox(context, e.message ?? "Login failed");
     }
   }
 
@@ -77,8 +106,8 @@ class _LoginPageState extends State<LoginPage> {
 
           UiHelper.CustomButton(() {
             login(
-              emailcontroller.text.toString(),
-              passwordcontroller.text.toString(),
+              emailcontroller.text.trim(),
+              passwordcontroller.text.trim(),
 
             );
           }, "Login"),
